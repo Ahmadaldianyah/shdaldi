@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementasi Kajian Hadis Tematik</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            background-color: #f4f6f9;
+        }
+        header {
+            background-color: #1e4620;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        nav {
+            display: flex;
+            gap: 15px;
+        }
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropbtn {
+            background-color: #2e6b31;
+            color: white;
+            padding: 10px 15px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        .dropbtn:hover {
+            background-color: #3d8b41;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0; /* Menyelaraskan dropdown ke kanan agar tidak terpotong tepi layar */
+            background-color: white;
+            min-width: 380px; /* Lebar disesuaikan agar teks bab tidak terlalu berdesakan */
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 13px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            color: #1e4620;
+            font-weight: bold;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">E-Book Hadis Tematik</div>
+    <nav>
+        <button class="dropbtn" onclick="document.getElementById('content-frame').src='cover.html'">Cover / Home</button>
+        <button class="dropbtn" onclick="document.getElementById('content-frame').src='kata_pengantar.html'">Kata Pengantar</button>
+        
+        <!-- Seluruh BAB disatukan ke dalam satu Dropdown turun ke bawah -->
+        <div class="dropdown">
+            <button class="dropbtn">Pilih Bab / Materi ▾</button>
+            <div class="dropdown-content">
+                <a href="bab1.html" target="content-frame"><strong>BAB I:</strong> A. Perilaku Kepedulian dan Empati Sosial dalam Islam</a>
+                <a href="bab2.html" target="content-frame"><strong>BAB II:</strong> B. Etika Sosial dan Akhlak dalam Interaksi Kemasyarakatan</a>
+                <a href="bab3.html" target="content-frame"><strong>BAB III:</strong> C. Ukhuwah Islamiyah dan Persaudaraan Sosial</a>
+                <a href="bab4.html" target="content-frame"><strong>BAB IV:</strong> D. Keadilan, Keamanan, dan Ketertiban Sosial</a>
+                <a href="bab5.html" target="content-frame"><strong>BAB V:</strong> E. Kepemimpinan dan Tanggung Jawab Sosial</a>
+            </div>
+        </div>
+
+        <button class="dropbtn" onclick="document.getElementById('content-frame').src='daftar_pustaka.html'">Daftar Pustaka</button>
+        <button class="dropbtn" onclick="document.getElementById('content-frame').src='profil.html'">Profil</button>
+    </nav>
+</header>
+
+<div class="container">
+    <iframe id="content-frame" name="content-frame" src="cover.html"></iframe>
+</div>
+
+</body>
+</html>
